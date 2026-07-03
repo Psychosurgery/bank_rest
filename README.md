@@ -1,105 +1,96 @@
-<h1>🚀 Разработка Системы Управления Банковскими Картами</h1>
+# Bank Cards REST API
 
-<h2>📁 Стартовая структура</h2>
-  <p>
-    Проектная структура с директориями и описательными файлами (<code>README Controller.md</code>, <code>README Service.md</code> и т.д.) уже подготовлена.<br />
-    Все реализации нужно добавлять <strong>в соответствующие директории</strong>.
-  </p>
-  <p>
-    После завершения разработки <strong>временные README-файлы нужно удалить</strong>, чтобы они не попадали в итоговую сборку.
-  </p>
-  
-<h2>📝 Описание задачи</h2>
-  <p>Разработать backend-приложение на Java (Spring Boot) для управления банковскими картами:</p>
-  <ul>
-    <li>Создание и управление картами</li>
-    <li>Просмотр карт</li>
-    <li>Переводы между своими картами</li>
-  </ul>
+Backend-сервис для управления банковскими картами. Реализованы JWT-аутентификация, роли `ADMIN` и `USER`, CRUD для карт, управление пользователями, просмотр своих карт с фильтрацией/пагинацией, запрос блокировки, баланс и переводы между своими активными картами.
 
-<h2>💳 Атрибуты карты</h2>
-  <ul>
-    <li>Номер карты (зашифрован, отображается маской: <code>**** **** **** 1234</code>)</li>
-    <li>Владелец</li>
-    <li>Срок действия</li>
-    <li>Статус: Активна, Заблокирована, Истек срок</li>
-    <li>Баланс</li>
-  </ul>
+## Технологии
 
-<h2>🧾 Требования</h2>
+- Java 17, Spring Boot 3
+- Spring Web, Spring Security, Spring Data JPA
+- PostgreSQL, Liquibase
+- JWT, BCrypt
+- Swagger UI / OpenAPI
+- Docker Compose
 
-<h3>✅ Аутентификация и авторизация</h3>
-  <ul>
-    <li>Spring Security + JWT</li>
-    <li>Роли: <code>ADMIN</code> и <code>USER</code></li>
-  </ul>
+## Быстрый запуск
 
-<h3>✅ Возможности</h3>
-<strong>Администратор:</strong>
-  <ul>
-    <li>Создаёт, блокирует, активирует, удаляет карты</li>
-    <li>Управляет пользователями</li>
-    <li>Видит все карты</li>
-  </ul>
+```bash
+docker compose up --build
+```
 
-<strong>Пользователь:</strong>
-  <ul>
-    <li>Просматривает свои карты (поиск + пагинация)</li>
-    <li>Запрашивает блокировку карты</li>
-    <li>Делает переводы между своими картами</li>
-    <li>Смотрит баланс</li>
-  </ul>
+Приложение будет доступно на `http://localhost:8080`.
 
-<h3>✅ API</h3>
-  <ul>
-    <li>CRUD для карт</li>
-    <li>Переводы между своими картами</li>
-    <li>Фильтрация и постраничная выдача</li>
-    <li>Валидация и сообщения об ошибках</li>
-  </ul>
+Swagger UI: `http://localhost:8080/swagger-ui.html`
 
-<h3>✅ Безопасность</h3>
-  <ul>
-    <li>Шифрование данных</li>
-    <li>Ролевой доступ</li>
-    <li>Маскирование номеров карт</li>
-  </ul>
+OpenAPI-файл: `docs/openapi.yaml`
 
-<h3>✅ Работа с БД</h3>
-  <ul>
-    <li>PostgreSQL или MySQL</li>
-    <li>Миграции через Liquibase (<code>src/main/resources/db/migration</code>)</li>
-  </ul>
+## Локальный запуск без Docker
 
-<h3>✅ Документация</h3>
-  <ul>
-    <li>Swagger UI / OpenAPI — <code>docs/openapi.yaml</code></li>
-    <li><code>README.md</code> с инструкцией запуска</li>
-  </ul>
+1. Запустите PostgreSQL и создайте базу `bankcards`.
+2. Задайте переменные окружения при необходимости:
 
-<h3>✅ Развёртывание и тестирование</h3>
-  <ul>
-    <li>Docker Compose для dev-среды</li>
-    <li>Liquibase миграции</li>
-    <li>Юнит-тесты ключевой бизнес-логики</li>
-  </ul>
+```bash
+SPRING_DATASOURCE_URL=jdbc:postgresql://localhost:5432/bankcards
+SPRING_DATASOURCE_USERNAME=bankcards
+SPRING_DATASOURCE_PASSWORD=bankcards
+APP_JWT_SECRET=change-me-change-me-change-me-change-me-change-me-change-me
+APP_CARD_ENCRYPTION_SECRET=change-me-card-encryption-secret-32b
+```
 
-<h2>📊 Оценка</h2>
-  <ul>
-    <li>Соответствие требованиям</li>
-    <li>Чистота архитектуры и кода</li>
-    <li>Безопасность</li>
-    <li>Обработка ошибок</li>
-    <li>Покрытие тестами</li>
-    <li>ООП и уровни абстракции</li>
-  </ul>
+3. Запустите приложение:
 
-<h2>💡 Технологии</h2>
-  <p>
-    Java 17+, Spring Boot, Spring Security, Spring Data JPA, PostgreSQL/MySQL, Liquibase, Docker, JWT, Swagger (OpenAPI)
-  </p>
+```bash
+mvn spring-boot:run
+```
 
-<h2> 📤 Формат сдачи</h2>
-<p>
-Весь код и изменения принимаются только через git-репозиторий с открытым доступом к проекту. Отправка файлов в любом виде не принимается.
-  </p>
+Liquibase применит миграции автоматически.
+
+## Стартовые пользователи
+
+При первом запуске создаются пользователи:
+
+| Логин | Пароль | Роль |
+| --- | --- | --- |
+| `admin` | `admin123` | `ADMIN` |
+| `user` | `user123` | `USER` |
+
+## JWT
+
+Получить токен:
+
+```bash
+curl -X POST http://localhost:8080/api/auth/login \
+  -H "Content-Type: application/json" \
+  -d "{\"username\":\"admin\",\"password\":\"admin123\"}"
+```
+
+Передавайте токен в заголовке:
+
+```text
+Authorization: Bearer <token>
+```
+
+## Основные эндпоинты
+
+- `POST /api/auth/login` - вход
+- `GET /api/admin/users` - список пользователей
+- `POST /api/admin/users` - создание пользователя
+- `PUT /api/admin/users/{id}` - обновление роли/статуса пользователя
+- `DELETE /api/admin/users/{id}` - удаление пользователя
+- `GET /api/admin/cards` - все карты, фильтры `status`, `search`, `page`, `size`
+- `POST /api/admin/cards` - создание карты
+- `PATCH /api/admin/cards/{id}/status` - блокировка/активация/перевод в `EXPIRED`
+- `DELETE /api/admin/cards/{id}` - удаление карты
+- `GET /api/cards/my` - свои карты, фильтры `status`, `search`, `page`, `size`
+- `PATCH /api/cards/{id}/block-request` - запрос блокировки своей карты
+- `GET /api/cards/{id}/balance` - баланс своей карты
+- `POST /api/cards/transfers` - перевод между своими картами
+
+## Безопасность карт
+
+Полный номер карты нормализуется и хранится в базе в AES-GCM зашифрованном виде. В ответах API возвращается только маска вида `**** **** **** 1234`; для поиска хранится отдельное поле `last4`.
+
+## Тесты
+
+```bash
+mvn test
+```
